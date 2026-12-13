@@ -37,6 +37,7 @@ def validate(line: str) -> str:
     assert line.startswith("Being human:"), "review must name the product"
     assert "I lied about Mum's fruitcake" in line, "the confession is polite"
     assert "in 2009" in line, "the year prices the repeated Christmases"
+    assert "every Christmas" in line, "the ritual repeats, it does not end"
     rating = line.rsplit(" ", 1)[-1]
     assert len(rating) == 5, "rating must show five star slots"
     assert set(rating) <= {"★", "☆"}, "rating must be stars only"
@@ -102,3 +103,6 @@ if __name__ == "__main__":
 # That is why the rating belongs inside the joke itself.
 # Short, specific, and priced in fruitcake, it stays human.
 # No villain, no speech, just chew and say thank you.
+# The validator now also guards the yearly repetition itself,
+# because a single fruitcake would only be an anecdote, while
+# every Christmas since 2009 is the sentence being served.
