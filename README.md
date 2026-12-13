@@ -4,18 +4,19 @@
 [![rank](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/imart2/third-star-cancelled/rank.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
 [![reward](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/imart2/third-star-cancelled/reward.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
 
-You sit on the sofa a little too long.
-One foot quietly falls asleep under you.
-Standing up becomes a negotiation with pins and needles.
-That small mutiny is the product review here.
-Three of the five stars refuse to wake with the foot.
-Two stars stay awake, which feels exactly right.
-The rating is part of the joke, not pasted onto it.
+Someone accuses you of nothing at the table.
+Your face blushes before you can object.
+The whole table reads the blush as a confession.
+Innocence loses to blood flow and bad timing.
+That small betrayal is the product review here.
+Three of the five stars plead guilty with you.
+Two stars stay innocent, which feels exactly right.
+The rating testifies instead of sitting pasted on.
 The program in this repository writes that verdict to a file.
 It checks the length before writing anything.
 It checks the word count before writing anything.
 It checks the star slots before writing anything.
-It checks that three stars are the asleep ones.
+It checks that three stars are the guilty ones.
 If any rule breaks, it refuses instead of shipping a bad line.
 Running it takes one short command in a terminal.
 Python 3 is the only thing it asks for.
