@@ -81,3 +81,8 @@ if __name__ == "__main__":
 # It is part of the same sleepy mutiny as the foot.
 # Two stars stay awake, which feels exactly right.
 # Short, physical, and priced in numb toes, it stays human.
+# The sofa matters: this happens at home, at rest, unprovoked.
+# No sport, no injury, no villain — just furniture and time.
+# That is why the refusal lands as comedy instead of complaint.
+# The body was not attacked; it simply stopped cooperating.
+# And the stars, given the same choice, chose the foot.
