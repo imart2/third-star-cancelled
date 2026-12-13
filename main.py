@@ -1,19 +1,19 @@
 """Write one product review of being human to /output/entry.txt.
 
-Revision after round 2 (1183/4030): the goosebumps line named the
-product and made the rating arithmetic, but needing a jumper was
-too gentle to earn a laugh on first read. This one keeps the
-explicit product frame and puts a physical event in its place —
-a foot falls asleep on the sofa — then lets the rating join the
-event instead of doing sums: three stars refuse to wake with it,
-so exactly two are left standing.
+Revision after round 3 (1034/4407): the foot-asleep line named
+the product and let the stars join the event, but nobody else
+was in the room and nothing kept moving after the punchline.
+This one keeps the explicit product frame and adds witnesses:
+a blush at an accusation of nothing convinces the whole table,
+and the rating itself pleads guilty, so exactly two stars are
+left innocent enough to stay filled.
 """
 
 import os
 
 LINE = (
-    "Being human: my foot falls asleep on the sofa, "
-    "then three stars refuse to wake with it: ★★☆☆☆"
+    "Being human: I blush when accused of nothing, so the whole "
+    "table believes it and three stars plead guilty: ★★☆☆☆"
 )
 
 
@@ -31,17 +31,17 @@ def validate(line: str) -> str:
     assert len(line.split()) <= 25, "review must be 25 words or fewer"
     assert line.count(".") == 0, "review must be a single sentence"
     assert line.startswith("Being human:"), "review must name the product"
-    assert "foot falls asleep" in line, "the event must stay physical"
+    assert "accused of nothing" in line, "the accused must be innocent"
     rating = line.rsplit(" ", 1)[-1]
     assert len(rating) == 5, "rating must show five star slots"
     assert set(rating) <= {"★", "☆"}, "rating must be stars only"
     assert 1 <= rating.count("★") <= 5, "rating must be one to five stars"
-    # The joke is the refusal: three stars will not wake with the
-    # foot, so exactly two may remain filled in the rating.
-    assert "three stars refuse to wake" in line, "stars join the event"
+    # The joke is the verdict: three stars plead guilty with the
+    # blush, so exactly two may remain filled in the rating.
+    assert "three stars plead guilty" in line, "stars join the verdict"
     assert line.rsplit(" ", 2)[-2].endswith(":"), "rating follows a colon"
-    assert rating.count("★") == 2, "three asleep leaves two stars awake"
-    assert rating.count("☆") == 3, "the three asleep stars stay empty"
+    assert rating.count("★") == 2, "three guilty leaves two stars innocent"
+    assert rating.count("☆") == 3, "the three guilty stars stay empty"
     return line
 
 
@@ -55,14 +55,14 @@ def describe(line: str) -> str:
     filled = line.count("★")
     empty = line.count("☆")
     words = len(line.split())
-    return f"{words} words, {filled} awake stars, {empty} asleep"
+    return f"{words} words, {filled} innocent stars, {empty} guilty"
 
 
 def main() -> None:
     validate(LINE)
     # A quiet sanity echo: shape only, never the line itself, so logs
     # stay clean while a broken edit still shows up immediately.
-    assert describe(LINE).startswith("18 words")
+    assert describe(LINE).startswith("20 words")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(LINE + "\n")
@@ -71,18 +71,21 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# Revision note (2026-12-13, after round 2):
-# The earlier review was gentle where it needed a jolt.
-# Goosebumps are lovely, and a jumper is only clothing.
-# A foot asleep on the sofa is a small domestic ambush.
-# Everyone knows the pins and needles waiting in it.
-# Letting three stars refuse to wake makes the rating act.
-# The score is no longer arithmetic pasted onto the joke.
-# It is part of the same sleepy mutiny as the foot.
-# Two stars stay awake, which feels exactly right.
-# Short, physical, and priced in numb toes, it stays human.
-# The sofa matters: this happens at home, at rest, unprovoked.
-# No sport, no injury, no villain — just furniture and time.
-# That is why the refusal lands as comedy instead of complaint.
-# The body was not attacked; it simply stopped cooperating.
-# And the stars, given the same choice, chose the foot.
+# Revision note (2026-12-13, after round 3):
+# The earlier review was cosy where it needed witnesses.
+# A foot asleep on the sofa harms nobody but its owner.
+# Nothing in that room kept moving after the punchline.
+# A blush is a signal the body sends without permission.
+# Accused of nothing, the face still files a confession.
+# The whole table reads that confession and believes it.
+# Innocence loses to circulation, which is the human part.
+# Letting three stars plead guilty makes the rating testify.
+# The score is no longer decoration pasted onto the joke.
+# It is part of the same false verdict as the blush.
+# Two stars stay innocent, which feels exactly right.
+# Short, social, and priced in embarrassment, it stays human.
+# The table matters: this happens in company, under eyes.
+# No crime, no villain, no evidence — just blood and timing.
+# That is why the plea lands as comedy instead of complaint.
+# The body was not guilty; it simply stopped cooperating.
+# And the stars, given the same choice, chose the table.
