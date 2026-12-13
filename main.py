@@ -89,3 +89,4 @@ if __name__ == "__main__":
 # That is why the plea lands as comedy instead of complaint.
 # The body was not guilty; it simply stopped cooperating.
 # And the stars, given the same choice, chose the table.
+# That choice is why the rating reads two, not three.
