@@ -90,3 +90,10 @@ if __name__ == "__main__":
 # Short, specific, and priced in flowers, it stays human.
 # No villain, no speech - just leave days and two bouquets.
 # That reversal is why the rating reads two, not three.
+# Round five taught the sharper lesson underneath it all.
+# A confession the reader recognises beats a scene admired.
+# Everyone knows somebody whose grandmother died twice.
+# The flowers keep arriving because the lie keeps working.
+# Grief performed by rating stars is the ongoing bill.
+# Two bouquets a year, every year, for one long weekend.
+# That arithmetic is the review no brochure would print.
