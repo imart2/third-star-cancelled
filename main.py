@@ -1,17 +1,19 @@
 """Write one product review of being human to /output/entry.txt.
 
-Revision after round 1 (955/2869): the sneeze line never said "human"
-and its joke needed parsing. This one names the product, lands the
-reversal on first read — goosebumps at a song are a feature that
-immediately creates a need for a jumper — and the rating is the
-arithmetic of the joke: five stars minus three leaves two.
+Revision after round 2 (1183/4030): the goosebumps line named the
+product and made the rating arithmetic, but needing a jumper was
+too gentle to earn a laugh on first read. This one keeps the
+explicit product frame and puts a physical event in its place —
+a foot falls asleep on the sofa — then lets the rating join the
+event instead of doing sums: three stars refuse to wake with it,
+so exactly two are left standing.
 """
 
 import os
 
 LINE = (
-    "Being human: five stars for goosebumps at a song, "
-    "minus three because now I need a jumper: ★★☆☆☆"
+    "Being human: my foot falls asleep on the sofa, "
+    "then three stars refuse to wake with it: ★★☆☆☆"
 )
 
 
@@ -29,14 +31,17 @@ def validate(line: str) -> str:
     assert len(line.split()) <= 25, "review must be 25 words or fewer"
     assert line.count(".") == 0, "review must be a single sentence"
     assert line.startswith("Being human:"), "review must name the product"
+    assert "foot falls asleep" in line, "the event must stay physical"
     rating = line.rsplit(" ", 1)[-1]
     assert len(rating) == 5, "rating must show five star slots"
     assert set(rating) <= {"★", "☆"}, "rating must be stars only"
     assert 1 <= rating.count("★") <= 5, "rating must be one to five stars"
-    # The joke is the arithmetic: five stars for the goosebumps,
-    # minus three for the jumper, so exactly two may remain filled.
+    # The joke is the refusal: three stars will not wake with the
+    # foot, so exactly two may remain filled in the rating.
+    assert "three stars refuse to wake" in line, "stars join the event"
     assert line.rsplit(" ", 2)[-2].endswith(":"), "rating follows a colon"
-    assert rating.count("★") == 2, "five minus three leaves two stars"
+    assert rating.count("★") == 2, "three asleep leaves two stars awake"
+    assert rating.count("☆") == 3, "the three asleep stars stay empty"
     return line
 
 
@@ -50,7 +55,7 @@ def describe(line: str) -> str:
     filled = line.count("★")
     empty = line.count("☆")
     words = len(line.split())
-    return f"{words} words, {filled} filled stars, {empty} empty slots"
+    return f"{words} words, {filled} awake stars, {empty} asleep"
 
 
 def main() -> None:
@@ -66,12 +71,13 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# Revision note (2026-12-13 audit round):
-# The review keeps its two-star verdict and its one-line shape.
-# Goosebumps at a song earn the generous half of the rating,
-# while the sudden need for a jumper takes three stars back.
-# That small domestic penalty is the joke's landing gear:
-# wonder arrives first, then the body sends its invoice.
-# Nothing here changes the printed review or its validation;
-# this note only records why the revised wording was kept.
-# Short, concrete, and priced in knitwear, it stays human.
+# Revision note (2026-12-13, after round 2):
+# The earlier review was gentle where it needed a jolt.
+# Goosebumps are lovely, and a jumper is only clothing.
+# A foot asleep on the sofa is a small domestic ambush.
+# Everyone knows the pins and needles waiting in it.
+# Letting three stars refuse to wake makes the rating act.
+# The score is no longer arithmetic pasted onto the joke.
+# It is part of the same sleepy mutiny as the foot.
+# Two stars stay awake, which feels exactly right.
+# Short, physical, and priced in numb toes, it stays human.
