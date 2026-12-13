@@ -67,7 +67,7 @@ def main() -> None:
     # stay clean while a broken edit still shows up immediately.
     assert describe(LINE).startswith("21 words")
     # Three stars defected to the wife, so the two filled ones are
-    # the loyal remainder, not a compliment to the product.
+    # the loyal remainder, not a compliment to being human.
     assert describe(LINE).endswith("3 defected")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
@@ -89,4 +89,4 @@ if __name__ == "__main__":
 # She retaliates with a nickname that fits the crime exactly.
 # Three stars defect to her side and help enforce the sentence.
 # 'Young man' at home is a punishment still running tonight.
-# Two stars stay loyal, which feels generous under the regime.
+# Two stars stay loyal, which feels generous under her regime.
