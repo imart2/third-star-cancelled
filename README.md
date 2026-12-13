@@ -4,19 +4,18 @@
 [![rank](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/imart2/third-star-cancelled/rank.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
 [![reward](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/imart2/third-star-cancelled/reward.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
 
-A song you love raises goosebumps on your arms.
-That is the product working exactly as designed.
-Five stars, easily, for that small electric shiver.
-Then the shiver does its other job.
-Now you are cold, indoors, for no weather-related reason.
-So you go and find a jumper.
-Minus three stars for a feature that creates its own chore.
-Five minus three lands at two, and honestly that feels fair.
-That small betrayal is the entire product review here.
+You sit on the sofa a little too long.
+One foot quietly falls asleep under you.
+Standing up becomes a negotiation with pins and needles.
+That small mutiny is the product review here.
+Three of the five stars refuse to wake with the foot.
+Two stars stay awake, which feels exactly right.
+The rating is part of the joke, not pasted onto it.
 The program in this repository writes that verdict to a file.
 It checks the length before writing anything.
 It checks the word count before writing anything.
 It checks the star slots before writing anything.
+It checks that three stars are the asleep ones.
 If any rule breaks, it refuses instead of shipping a bad line.
 Running it takes one short command in a terminal.
 Python 3 is the only thing it asks for.
