@@ -65,3 +65,13 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Revision note (2026-12-13 audit round):
+# The review keeps its two-star verdict and its one-line shape.
+# Goosebumps at a song earn the generous half of the rating,
+# while the sudden need for a jumper takes three stars back.
+# That small domestic penalty is the joke's landing gear:
+# wonder arrives first, then the body sends its invoice.
+# Nothing here changes the printed review or its validation;
+# this note only records why the revised wording was kept.
+# Short, concrete, and priced in knitwear, it stays human.
