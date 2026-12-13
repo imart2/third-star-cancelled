@@ -65,6 +65,9 @@ def main() -> None:
     # A quiet sanity echo: shape only, never the line itself, so logs
     # stay clean while a broken edit still shows up immediately.
     assert describe(LINE).startswith("22 words")
+    # The wife thanks the empty stars first, so the two filled
+    # ones are the reviewer's consolation, never his credit.
+    assert describe(LINE).endswith("3 thanked first")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(LINE + "\n")
