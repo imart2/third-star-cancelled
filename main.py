@@ -1,23 +1,19 @@
 """Write one product review of being human to /output/entry.txt.
 
-Revision after round 6 (1326/5005): the grandmother excuse is the
-first lie everyone reaches for, and stars posting flowers asks the
-reader to picture a surreal errand before laughing. A polite lie
-about a mother's fruitcake needs no decoding at all. Everyone has
-praised a dish they dreaded, and everyone knows the praise cannot
-be taken back once it becomes a Christmas tradition. The year
-2009 prices the lie in repeated Decembers, not in adjectives.
-Fruitcake is famously dense enough to bury things in, so the
-three empty stars have a physical place to be: inside the next
-one, which is already on its way whether the reviewer confesses
-or keeps chewing. Two stars survive above the crust.
+Revision after round 7 (1158/5075): the fruitcake lie improved the
+rank but its punchline was a surreal object, and Mum never acted.
+One wrong word to a wife needs no decoding at all. Everyone knows
+calling her 'Mum' mid-argument cannot be unsaid, and everyone knows
+she will collect on it daily. She and the three missing stars now
+call the reviewer 'young man' at home, so the punishment is still
+running after the last word. Two stars survive the marriage.
 """
 
 import os
 
 LINE = (
-    "Being human: I lied about Mum's fruitcake in 2009, so every "
-    "Christmas three stars get buried in another one: ★★☆☆☆"
+    "Being human: I called my wife 'Mum' mid-argument, so she "
+    "and three stars now call me 'young man' at home: ★★☆☆☆"
 )
 
 
@@ -35,21 +31,20 @@ def validate(line: str) -> str:
     assert len(line.split()) <= 25, "review must be 25 words or fewer"
     assert line.count(".") == 0, "review must be a single sentence"
     assert line.startswith("Being human:"), "review must name the product"
-    assert "I lied about Mum's fruitcake" in line, "the confession is polite"
-    assert "in 2009" in line, "the year prices the repeated Christmases"
-    assert "every Christmas" in line, "the ritual repeats, it does not end"
+    assert "called my wife 'Mum'" in line, "one wrong word starts it"
+    assert "mid-argument" in line, "the timing makes it unforgivable"
+    assert "she and three stars" in line, "the wife collects with help"
     rating = line.rsplit(" ", 1)[-1]
     assert len(rating) == 5, "rating must show five star slots"
     assert set(rating) <= {"★", "☆"}, "rating must be stars only"
     assert 1 <= rating.count("★") <= 5, "rating must be one to five stars"
-    # The missing stars are not decoration: a fruitcake dense
-    # enough to bury three of them explains exactly why only
-    # two remain visible above the next Christmas loaf.
-    assert "three stars get buried" in line, "stars vanish into the cake"
-    assert "another one" in line, "the tradition repeats every Christmas"
+    # The missing stars are not decoration: they joined the wife's
+    # side, which is exactly why only two remain on the reviewer's.
+    assert "call me 'young man'" in line, "the punishment is a nickname"
+    assert "at home" in line, "the sentence is served domestically"
     assert line.rsplit(" ", 2)[-2].endswith(":"), "rating follows a colon"
-    assert rating.count("★") == 2, "three buried stars leave two visible"
-    assert rating.count("☆") == 3, "the three buried stars stay empty"
+    assert rating.count("★") == 2, "three stars defected, two remain"
+    assert rating.count("☆") == 3, "the defected stars stay empty"
     return line
 
 
@@ -63,17 +58,17 @@ def describe(line: str) -> str:
     filled = line.count("★")
     empty = line.count("☆")
     words = len(line.split())
-    return f"{words} words, {filled} stars visible, {empty} buried"
+    return f"{words} words, {filled} stars loyal, {empty} defected"
 
 
 def main() -> None:
     validate(LINE)
     # A quiet sanity echo: shape only, never the line itself, so logs
     # stay clean while a broken edit still shows up immediately.
-    assert describe(LINE).startswith("20 words")
-    # Three stars are inside the fruitcake, so the two filled
-    # ones are survivors, not a compliment to the recipe.
-    assert describe(LINE).endswith("3 buried")
+    assert describe(LINE).startswith("21 words")
+    # Three stars defected to the wife, so the two filled ones are
+    # the loyal remainder, not a compliment to the product.
+    assert describe(LINE).endswith("3 defected")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(LINE + "\n")
@@ -82,27 +77,16 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# Revision note (2026-12-14, after round 6):
-# Round six barely moved, and that flatness is the lesson.
-# A confession alone does not earn the laugh by itself.
-# The grandmother excuse belongs to everybody already.
-# Worse, the opening verb sounds like an actual killing.
-# Readers spend their first breath decoding the lie.
-# Flowers posted by stars then ask for surreal picturing.
-# Nobody specific waits, suffers, or keeps acting afterwards.
-# The punchline closes the account instead of opening one.
-# A mother's fruitcake reverses every one of those faults.
-# The polite lie is recognised before the sentence ends.
-# Mum is one named relationship, not a generic employer.
-# The year 2009 turns one compliment into many Decembers.
-# Confessing now would wound her, so silence keeps baking.
-# Next Christmas is already moving after the final word.
-# Density gives the missing stars somewhere physical to go.
-# Three empty slots match three stars buried in the loaf.
-# Two filled stars read as survivors, not as praise.
-# That is why the rating belongs inside the joke itself.
-# Short, specific, and priced in fruitcake, it stays human.
-# No villain, no speech, just chew and say thank you.
-# The validator now also guards the yearly repetition itself,
-# because a single fruitcake would only be an anecdote, while
-# every Christmas since 2009 is the sentence being served.
+# Revision note (2026-12-14, after round 7):
+# Round seven improved, and that improvement is the lesson.
+# A polite lie with a yearly ritual does earn its laugh.
+# But buried stars ask the reader to picture a surreal cake.
+# Mum herself never acts, so the stakes stay politely low.
+# The next Christmas is only another loaf arriving on time.
+# Nobody in the sentence collects on the confession daily.
+# A wife called 'Mum' needs no decoding from anyone alive.
+# The horror lands in one word, before the rating even arrives.
+# She retaliates with a nickname that fits the crime exactly.
+# Three stars defect to her side and help enforce the sentence.
+# 'Young man' at home is a punishment still running tonight.
+# Two stars stay loyal, which feels generous under the regime.
