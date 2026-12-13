@@ -1,18 +1,23 @@
 """Write one product review of being human to /output/entry.txt.
 
-Revision after round 5 (1389/4909): the delivery-room line was
-sweet where it needed a confession, the fainting husband is a
-stock scene, and stars receiving thanks is an abstraction the
-reader must count before laughing. This one confesses an active
-lie with a motive, and the three missing stars keep performing
-the mourning duty twice, so exactly two stars stay filled.
+Revision after round 6 (1326/5005): the grandmother excuse is the
+first lie everyone reaches for, and stars posting flowers asks the
+reader to picture a surreal errand before laughing. A polite lie
+about a mother's fruitcake needs no decoding at all. Everyone has
+praised a dish they dreaded, and everyone knows the praise cannot
+be taken back once it becomes a Christmas tradition. The year
+2009 prices the lie in repeated Decembers, not in adjectives.
+Fruitcake is famously dense enough to bury things in, so the
+three empty stars have a physical place to be: inside the next
+one, which is already on its way whether the reviewer confesses
+or keeps chewing. Two stars survive above the crust.
 """
 
 import os
 
 LINE = (
-    "Being human: I killed my grandmother twice for days off, "
-    "and three stars now send flowers to both funerals: ★★☆☆☆"
+    "Being human: I lied about Mum's fruitcake in 2009, so every "
+    "Christmas three stars get buried in another one: ★★☆☆☆"
 )
 
 
@@ -30,19 +35,20 @@ def validate(line: str) -> str:
     assert len(line.split()) <= 25, "review must be 25 words or fewer"
     assert line.count(".") == 0, "review must be a single sentence"
     assert line.startswith("Being human:"), "review must name the product"
-    assert "killed my grandmother twice" in line, "the confession is active"
-    assert "for days off" in line, "the motive carries the stakes"
+    assert "I lied about Mum's fruitcake" in line, "the confession is polite"
+    assert "in 2009" in line, "the year prices the repeated Christmases"
     rating = line.rsplit(" ", 1)[-1]
     assert len(rating) == 5, "rating must show five star slots"
     assert set(rating) <= {"★", "☆"}, "rating must be stars only"
     assert 1 <= rating.count("★") <= 5, "rating must be one to five stars"
-    # The joke is the verdict: three stars keep sending flowers
-    # to both funerals, so exactly two may remain filled.
-    assert "three stars now send flowers" in line, "stars do the mourning"
-    assert "both funerals" in line, "the lie happened twice"
+    # The missing stars are not decoration: a fruitcake dense
+    # enough to bury three of them explains exactly why only
+    # two remain visible above the next Christmas loaf.
+    assert "three stars get buried" in line, "stars vanish into the cake"
+    assert "another one" in line, "the tradition repeats every Christmas"
     assert line.rsplit(" ", 2)[-2].endswith(":"), "rating follows a colon"
-    assert rating.count("★") == 2, "three mourning stars leave two his"
-    assert rating.count("☆") == 3, "the three mourning stars stay empty"
+    assert rating.count("★") == 2, "three buried stars leave two visible"
+    assert rating.count("☆") == 3, "the three buried stars stay empty"
     return line
 
 
@@ -56,7 +62,7 @@ def describe(line: str) -> str:
     filled = line.count("★")
     empty = line.count("☆")
     words = len(line.split())
-    return f"{words} words, {filled} stars his, {empty} sending flowers"
+    return f"{words} words, {filled} stars visible, {empty} buried"
 
 
 def main() -> None:
@@ -64,9 +70,9 @@ def main() -> None:
     # A quiet sanity echo: shape only, never the line itself, so logs
     # stay clean while a broken edit still shows up immediately.
     assert describe(LINE).startswith("20 words")
-    # The three empty stars keep mourning twice over, so the two
-    # filled ones are what is left of the reviewer, not his credit.
-    assert describe(LINE).endswith("3 sending flowers")
+    # Three stars are inside the fruitcake, so the two filled
+    # ones are survivors, not a compliment to the recipe.
+    assert describe(LINE).endswith("3 buried")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(LINE + "\n")
@@ -75,25 +81,24 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# Revision note (2026-12-13, after round 5):
-# The earlier review was sweet where it needed a confession.
-# A fainting husband is a scene everyone has already seen.
-# Stars receiving thanks must be counted before the laugh.
-# Nothing in that room kept moving after the punchline.
-# Killing grandmother twice is a lie with a motive attached.
-# Days off are the price tag the confession admits to.
-# The three empty stars now perform the mourning duty.
-# Flowers to both funerals can be pictured arriving twice.
-# The score is no longer decoration pasted onto the joke.
-# It is the ongoing cost of a grandmother who died twice.
-# Two stars stay his, which feels exactly right.
-# Short, specific, and priced in flowers, it stays human.
-# No villain, no speech - just leave days and two bouquets.
-# That reversal is why the rating reads two, not three.
-# Round five taught the sharper lesson underneath it all.
-# A confession the reader recognises beats a scene admired.
-# Everyone knows somebody whose grandmother died twice.
-# The flowers keep arriving because the lie keeps working.
-# Grief performed by rating stars is the ongoing bill.
-# Two bouquets a year, every year, for one long weekend.
-# That arithmetic is the review no brochure would print.
+# Revision note (2026-12-14, after round 6):
+# Round six barely moved, and that flatness is the lesson.
+# A confession alone does not earn the laugh by itself.
+# The grandmother excuse belongs to everybody already.
+# Worse, the opening verb sounds like an actual killing.
+# Readers spend their first breath decoding the lie.
+# Flowers posted by stars then ask for surreal picturing.
+# Nobody specific waits, suffers, or keeps acting afterwards.
+# The punchline closes the account instead of opening one.
+# A mother's fruitcake reverses every one of those faults.
+# The polite lie is recognised before the sentence ends.
+# Mum is one named relationship, not a generic employer.
+# The year 2009 turns one compliment into many Decembers.
+# Confessing now would wound her, so silence keeps baking.
+# Next Christmas is already moving after the final word.
+# Density gives the missing stars somewhere physical to go.
+# Three empty slots match three stars buried in the loaf.
+# Two filled stars read as survivors, not as praise.
+# That is why the rating belongs inside the joke itself.
+# Short, specific, and priced in fruitcake, it stays human.
+# No villain, no speech, just chew and say thank you.
