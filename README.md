@@ -4,18 +4,20 @@
 [![rank](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/imart2/third-star-cancelled/rank.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
 [![reward](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/imart2/third-star-cancelled/reward.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
 
-One polite compliment in 2009 was all it took.
-Mum believed the fruitcake praise, because mothers do.
-Now every Christmas another dense loaf arrives on schedule.
-Confessing would hurt her, so the reviewer keeps chewing.
-Three stars are buried somewhere inside that tradition.
-Only two stay visible, which feels exactly right.
-The rating is the recipe's weight instead of decoration.
+One wrong word in an argument was all it took.
+He called his wife 'Mum', and the room went quiet.
+That word cannot be unsaid, apologised away, or laughed off.
+She collects on it daily, with three stars helping her.
+Now they call him 'young man' at home, every single day.
+The punishment fits the crime so exactly it hurts.
+Three stars defected to her side of the marriage.
+Only two stay loyal, which feels generous under the regime.
+The rating is the defection instead of decoration.
 The program in this repository writes that verdict to a file.
 It checks the length before writing anything.
 It checks the word count before writing anything.
 It checks the star slots before writing anything.
-It checks that three stars get buried in another one.
+It checks that three stars call him 'young man' at home.
 If any rule breaks, it refuses instead of shipping a bad line.
 Running it takes one short command in a terminal.
 Python 3 is the only thing it asks for.
